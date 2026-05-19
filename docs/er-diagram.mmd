@@ -1,0 +1,46 @@
+erDiagram
+  User {
+    string id PK
+    string name
+    string email UK
+    string password
+    enum role
+    datetime createdAt
+  }
+  Visitor {
+    string id PK
+    string fullName
+    string phone
+    string email
+    string purpose
+    string hostName
+    string badgeNumber UK
+    enum status
+    datetime checkIn
+    datetime checkOut
+    datetime createdAt
+  }
+  Appointment {
+    string id PK
+    string visitorName
+    string visitorPhone
+    string staffAssigned
+    datetime date
+    string time
+    string purpose
+    enum status
+    string notes
+    datetime createdAt
+  }
+  Inquiry {
+    string id PK
+    string customerName
+    string customerPhone
+    string subject
+    string description
+    string assignedTo
+    enum status
+    string response
+    datetime createdAt
+    datetime resolvedAt
+  }

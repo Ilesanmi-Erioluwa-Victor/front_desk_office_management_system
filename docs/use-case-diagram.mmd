@@ -1,0 +1,20 @@
+flowchart LR
+  Admin((Admin))
+  Officer((Front Desk Officer))
+  Login[Login and manage session]
+  Visitors[Register and track visitors]
+  Appointments[Schedule appointments]
+  Inquiries[Handle inquiries]
+  Records[Search and archive records]
+  Reports[View dashboard and export reports]
+  Admin --> Login
+  Officer --> Login
+  Admin --> Visitors
+  Officer --> Visitors
+  Admin --> Appointments
+  Officer --> Appointments
+  Admin --> Inquiries
+  Officer --> Inquiries
+  Admin --> Records
+  Officer --> Records
+  Admin --> Reports

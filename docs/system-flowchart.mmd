@@ -1,0 +1,17 @@
+flowchart TD
+  A[User opens web app] --> B{Authenticated?}
+  B -- No --> C[Login with email and password]
+  C --> D[JWT issued by API]
+  D --> E[Dashboard]
+  B -- Yes --> E
+  E --> F[Visitor registration]
+  E --> G[Appointment scheduling]
+  E --> H[Inquiry handling]
+  E --> I[Records search]
+  F --> J[Prisma writes PostgreSQL record]
+  G --> K{Schedule conflict?}
+  K -- Yes --> L[Return validation error]
+  K -- No --> J
+  H --> J
+  I --> M[Filter and retrieve records]
+  J --> N[Dashboard reports update]

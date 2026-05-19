@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+coverage
+*.log
+backend/prisma/migrations
+backend/.env
+backend/.env.example

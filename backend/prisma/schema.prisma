@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  ADMIN
+  FRONT_DESK_OFFICER
+}
+
+enum VisitorStatus {
+  PENDING
+  CHECKED_IN
+  CHECKED_OUT
+  ARCHIVED
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  ARCHIVED
+}
+
+enum InquiryStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  ARCHIVED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      UserRole @default(FRONT_DESK_OFFICER)
+  createdAt DateTime @default(now())
+}
+
+model Visitor {
+  id          String        @id @default(cuid())
+  fullName    String
+  phone       String
+  email       String?
+  purpose     String
+  hostName    String
+  badgeNumber String        @unique
+  status      VisitorStatus @default(PENDING)
+  checkIn     DateTime?
+  checkOut    DateTime?
+  createdAt   DateTime      @default(now())
+}
+
+model Appointment {
+  id            String            @id @default(cuid())
+  visitorName   String
+  visitorPhone  String
+  staffAssigned String
+  date          DateTime
+  time          String
+  purpose       String
+  status        AppointmentStatus @default(SCHEDULED)
+  notes         String?
+  createdAt     DateTime          @default(now())
+}
+
+model Inquiry {
+  id            String        @id @default(cuid())
+  customerName  String
+  customerPhone String
+  subject       String
+  description   String
+  assignedTo    String
+  status        InquiryStatus @default(OPEN)
+  response      String?
+  createdAt     DateTime      @default(now())
+  resolvedAt    DateTime?
+}
