@@ -1,17 +1,18 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import { AppLayout } from './components/layout/AppLayout';
-import { AuthProvider, useAuth } from './hooks/useAuth';
-import AppointmentForm from './pages/AppointmentForm';
-import Appointments from './pages/Appointments';
-import Dashboard from './pages/Dashboard';
-import Inquiries from './pages/Inquiries';
-import InquiryForm from './pages/InquiryForm';
-import Login from './pages/Login';
-import Records from './pages/Records';
-import Settings from './pages/Settings';
-import VisitorDetail from './pages/VisitorDetail';
-import VisitorForm from './pages/VisitorForm';
-import Visitors from './pages/Visitors';
+import React from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { AppLayout } from "./components/layout/AppLayout";
+import { AuthProvider, useAuth } from "./hooks/useAuth";
+import AppointmentForm from "./pages/AppointmentForm";
+import Appointments from "./pages/Appointments";
+import Dashboard from "./pages/Dashboard";
+import Inquiries from "./pages/Inquiries";
+import InquiryForm from "./pages/InquiryForm";
+import Login from "./pages/Login";
+import Records from "./pages/Records";
+import Settings from "./pages/Settings";
+import VisitorDetail from "./pages/VisitorDetail";
+import VisitorForm from "./pages/VisitorForm";
+import Visitors from "./pages/Visitors";
 
 const Protected = () => {
   const { isAuthenticated } = useAuth();
